@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Bakery & Restaurant</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <main class="auth-page">
+    <section class="auth-card">
+      <h1>Login</h1>
+      <div class="auth-field">
+        <label><input type="radio" name="role" value="user" checked /> User</label>
+        <label><input type="radio" name="role" value="admin" /> Admin</label>
+      </div>
+      <div class="auth-field">
+        <input id="username" placeholder="Username" autocomplete="username" />
+      </div>
+      <div class="auth-field">
+        <input id="password" type="password" placeholder="Password" autocomplete="current-password" />
+      </div>
+      <button id="btn-do-login">Login</button>
+      <p id="auth-error" class="auth-error"></p>
+      <p>
+        Don't have an account? <a href="/register">Register here</a>
+      </p>
+    </section>
+  </main>
+  <script>
+    document.getElementById('btn-do-login').addEventListener('click', async () => {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      const role = document.querySelector('input[name="role"]:checked').value;
+      if (!username || !password) {
+        document.getElementById('auth-error').textContent = 'Username and password are required.';
+        return;
+      }
+      const response = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        document.getElementById('auth-error').textContent = result.error || 'Login failed';
+        return;
+      }
+      if (role === 'admin') {
+        window.location.href = '/admin';
+      } else {
+        window.location.href = '/';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Bakery & Restaurant</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="topbar">
+        <div class="topbar-row">
+            <div class="brand">Bakery & Restaurant</div>
+            <input id="search" class="topbar-search" placeholder="Search items..." aria-label="search" />
+            <a href="/" class="topbar-link">Home</a>
+            <a href="/contact" class="topbar-link">Contact Us</a>
+            <div class="auth-controls">
+                <span id="user-label" class="user-greeting"></span>
+                <button id="btn-login" class="btn-login">Login</button>
+                <button id="btn-logout" class="btn-logout hidden">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>📞 Contact Us</h1>
+            <p>Get in touch with us for orders, feedback, or any questions about our delicious bakery items!</p>
+        </div>
+    </section>
+
+    <main class="contact-container">
+        <div class="contact-grid">
+            <div class="contact-card">
+                <h3>🏪 Visit Our Bakery</h3>
+                <p><strong>Address:</strong><br>
+                123 Bakery Street<br>
+                Sweet City, SC 12345</p>
+                <p><strong>Hours:</strong><br>
+                Mon-Fri: 7:00 AM - 8:00 PM<br>
+                Sat-Sun: 8:00 AM - 9:00 PM</p>
+            </div>
+
+            <div class="contact-card">
+                <h3>📞 Call Us</h3>
+                <p><strong>Phone:</strong><br>
+                (555) 123-BAKE</p>
+                <p><strong>Order Hotline:</strong><br>
+                (555) 123-ORDR</p>
+            </div>
+
+            <div class="contact-card">
+                <h3>📧 Email Us</h3>
+                <p><strong>General Inquiries:</strong><br>
+                info@bakeryrestaurant.com</p>
+                <p><strong>Orders:</strong><br>
+                orders@bakeryrestaurant.com</p>
+                <p><strong>Catering:</strong><br>
+                catering@bakeryrestaurant.com</p>
+            </div>
+
+            <div class="contact-card">
+                <h3>🚚 Delivery Areas</h3>
+                <p>We deliver within a 10-mile radius of our bakery. Same-day delivery available for orders placed before 2 PM.</p>
+                <p><strong>Delivery Fee:</strong> $2.99<br>
+                <strong>Free Delivery:</strong> Orders over $25</p>
+            </div>
+        </div>
+
+        <div class="contact-form-section">
+            <h2>Send us a Message</h2>
+            <form class="contact-form" id="contact-form">
+                <div class="form-group">
+                    <label for="contact-name">Name *</label>
+                    <input type="text" id="contact-name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contact-email">Email *</label>
+                    <input type="email" id="contact-email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contact-phone">Phone</label>
+                    <input type="tel" id="contact-phone" name="phone">
+                </div>
+
+                <div class="form-group">
+                    <label for="contact-subject">Subject *</label>
+                    <select id="contact-subject" name="subject" required>
+                        <option value="">Select a subject</option>
+                        <option value="order">Order Inquiry</option>
+                        <option value="catering">Catering Request</option>
+                        <option value="feedback">Feedback</option>
+                        <option value="complaint">Complaint</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="contact-message">Message *</label>
+                    <textarea id="contact-message" name="message" rows="5" required></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Send Message</button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="page-footer">
+        <p>&copy; 2026 Bakery & Restaurant. Built with Flask, SQLite and Vanilla JS.</p>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        // Contact form handling
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+
+        // Initialize auth status
+        updateAuthStatus();
+    </script>
+</body>
+</html>

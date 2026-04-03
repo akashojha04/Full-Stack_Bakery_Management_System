@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Bakery System</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="topbar">
+        <div class="brand">Admin Dashboard</div>
+        <button onclick="window.location='/'">Go to User Site</button>
+    </nav>
+
+    <main class="admin-layout">
+        <section class="admin-panel">
+            <h2>Manage Menu Items</h2>
+            <form id="admin-item-form">
+                <input type="hidden" id="item-id" />
+                <input id="item-name" placeholder="Name" required />
+                <input id="item-category" placeholder="Category (Cakes, Pastries, Meals, Beverages)" required />
+                <input id="item-price" placeholder="Price" type="number" step="0.01" required />
+                <input id="item-description" placeholder="Description" />
+                <input id="item-image" placeholder="Image URL (optional)" />
+                <label><input id="item-available" type="checkbox" checked /> Available</label>
+                <button type="submit">Save Item</button>
+                <button type="button" id="btn-clear">Clear</button>
+            </form>
+            <div id="admin-message"></div>
+        </section>
+
+        <section class="admin-orders">
+            <h2>Order Tracking</h2>
+            <table>
+                <thead>
+                    <tr><th>ID</th><th>Total</th><th>Status</th><th>Date</th><th>Customer</th></tr>
+                </thead>
+                <tbody id="order-table-body"></tbody>
+            </table>
+        </section>
+
+        <section class="admin-items">
+            <h2>Current Menu</h2>
+            <table>
+                <thead>
+                    <tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Available</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="item-table-body"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="/static/js/admin.js"></script>
+</body>
+</html>

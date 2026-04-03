@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register - Bakery & Restaurant</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <main class="auth-page">
+    <section class="auth-card">
+      <h1>Register</h1>
+      <div class="auth-field">
+        <label><input type="radio" name="role" value="user" checked /> User</label>
+        <label><input type="radio" name="role" value="admin" /> Admin</label>
+      </div>
+      <div class="auth-field">
+        <input id="username" placeholder="Choose a username" autocomplete="username" />
+      </div>
+      <div class="auth-field">
+        <input id="password" type="password" placeholder="Choose a password" autocomplete="new-password" />
+      </div>
+      <button id="btn-do-register">Register</button>
+      <p id="auth-error" class="auth-error"></p>
+      <p>
+        Already registered? <a href="/login">Login here</a>
+      </p>
+    </section>
+  </main>
+  <script>
+    document.getElementById('btn-do-register').addEventListener('click', async () => {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      const role = document.querySelector('input[name="role"]:checked').value;
+      if (!username || !password) {
+        document.getElementById('auth-error').textContent = 'Username and password are required.';
+        return;
+      }
+      const response = await fetch('/api/auth/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        document.getElementById('auth-error').textContent = result.error || 'Registration failed';
+        return;
+      }
+      if (role === 'admin') {
+        window.location.href = '/admin';
+      } else {
+        window.location.href = '/';
+      }
+    });
+  </script>
+</body>
+</html>

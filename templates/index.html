@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakery & Restaurant Ordering System</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="topbar">
+        <div class="topbar-row">
+            <div class="brand">Bakery & Restaurant</div>
+            <input id="search" class="topbar-search" placeholder="Search items..." aria-label="search" />
+            <a href="/" class="topbar-link">Home</a>
+            <a href="/contact" class="topbar-link">Contact Us</a>
+            <div class="auth-controls">
+                <span id="user-label" class="user-greeting"></span>
+                <button id="btn-login" class="btn-login">Login</button>
+                <button id="btn-logout" class="btn-logout hidden">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>🍰 Delicious Bakery & Restaurant Order Experience 🥖</h1>
+            <p>Indulge in our freshly baked cakes, golden pastries, hearty meals, and aromatic beverages. Order online and enjoy the warmth of our bakery from home!</p>
+            <button id="hero-explore" class="hero-btn">🍪 Explore Our Menu 🍪</button>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="feature-card feature-card-quality">
+            <h3>Best Quality Taste</h3>
+            <p>Chef-crafted bakery items made with 100% premium ingredients.</p>
+        </div>
+        <div class="feature-card feature-card-delivery">
+            <h3>Fast & Fresh Delivery</h3>
+            <p>Same-day delivery with temperature-protect packaging.</p>
+        </div>
+        <div class="feature-card feature-card-eco">
+            <h3>Eco-Friendly Packaging</h3>
+            <p>Sustainable, compostable packaging to match your lifestyle.</p>
+        </div>
+    </section>
+
+    <section class="menu-controls" aria-label="Menu controls">
+      <div class="menu-controls-row">
+        <div class="controls-left">
+          <select id="category" class="filter-select">
+            <option value="">All categories</option>
+            <option value="Cakes">Cakes</option>
+            <option value="Pastries">Pastries</option>
+            <option value="Meals">Meals</option>
+            <option value="Beverages">Beverages</option>
+          </select>
+
+          <select id="sort" class="filter-select">
+            <option value="">Sort by</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name">Name</option>
+          </select>
+        </div>
+
+        <div class="controls-right">
+          <button id="btn-filters" class="btn-filters">Filters ▼</button>
+        </div>
+      </div>
+
+      <div id="filter-panel" class="filter-panel hidden">
+        <label>Category</label>
+        <select id="filter-category">
+          <option value="">All categories</option>
+          <option value="Cakes">Cakes</option>
+          <option value="Pastries">Pastries</option>
+          <option value="Meals">Meals</option>
+          <option value="Beverages">Beverages</option>
+        </select>
+
+        <label>Price Range</label>
+        <div class="price-range">
+          <input type="number" id="filter-min-price" min="0" placeholder="Min" />
+          <span>to</span>
+          <input type="number" id="filter-max-price" min="0" placeholder="Max" />
+        </div>
+
+        <label>Minimum Rating</label>
+        <select id="filter-min-rating">
+          <option value="">Any rating</option>
+          <option value="1">1★+</option>
+          <option value="2">2★+</option>
+          <option value="3">3★+</option>
+          <option value="4">4★+</option>
+          <option value="5">5★</option>
+        </select>
+
+        <button id="clear-filters" class="btn-clear-filters">Clear filters</button>
+      </div>
+    </section>
+
+    <main class="layout">
+        <section class="menu-panel" aria-label="Menu">
+            <h2>Menu</h2>
+            <div id="offline-warning" class="offline-warning hidden">You are offline. Data may be stale. Some actions may not work.</div>
+            <div id="items" class="item-grid"></div>
+            <button id="btn-load-more" class="btn-load-more hidden">Load More</button>
+        </section>
+
+        <aside class="cart-panel" aria-label="Cart">
+            <h2>Cart</h2>
+            <div id="cart-items"></div>
+            <div class="cart-summary">
+                <div>Total: $<span id="total">0.00</span></div>
+                <button id="btn-checkout" class="hidden">Checkout</button>
+            </div>
+            <div id="checkout-form" class="hidden">
+                <h3>Confirm order</h3>
+                <input id="name" placeholder="Your name" />
+                <input id="phone" placeholder="Phone number" />
+                <input id="address" placeholder="Delivery address" />
+                <button id="btn-place-order">Place Order</button>
+            </div>
+            <div id="message"></div>
+        </aside>
+    </main>
+
+    <footer class="page-footer">
+        <div class="footer-content">
+            <div>
+                <h4>Bakery & Restaurant</h4>
+                <p>Fresh handcrafted dishes, real ingredients, and fast local delivery.</p>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <p>Email: support@bakeryapp.com</p>
+                <p>Phone: +1 (555) 123-4567</p>
+            </div>
+            <div>
+                <h4>Follow Us</h4>
+                <p>Instagram • Facebook • Twitter</p>
+            </div>
+        </div>
+        <p>© 2026 Bakery & Restaurant Ordering System • Designed for deliciousness.</p>
+    </footer>
+
+    <dialog id="orders-dialog" class="orders-dialog">
+        <h2>Order History</h2>
+        <button id="close-orders">Close</button>
+        <div id="orders-list"></div>
+    </dialog>
+
+    <dialog id="review-dialog" class="orders-dialog">
+        <h2>Item Reviews</h2>
+        <div id="review-item-title"></div>
+        <div id="review-list"></div>
+        <div id="review-form-container">
+            <h3>Submit Your Review</h3>
+            <label>Rating
+                <select id="review-rating">
+                    <option value="5">5</option>
+                    <option value="4">4</option>
+                    <option value="3">3</option>
+                    <option value="2">2</option>
+                    <option value="1">1</option>
+                </select>
+            </label>
+            <textarea id="review-comment" placeholder="Write your review..."></textarea>
+            <button id="btn-submit-review">Submit Review</button>
+        </div>
+        <button id="close-review">Close</button>
+    </dialog>
+
+    <dialog id="auth-dialog" class="orders-dialog">
+        <h2 id="auth-title">Login</h2>
+        <div id="auth-errors" style="color:#c53030;margin-bottom:.5rem;"></div>
+        <input id="auth-username" placeholder="Username" />
+        <input id="auth-password" placeholder="Password" type="password" />
+        <button id="btn-auth-submit">Submit</button>
+        <button id="close-auth">Close</button>
+    </dialog>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
